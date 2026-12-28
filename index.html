@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>어디로 가야 하나</title>
+<meta name="description" content="하나고 장소를 이름이나 별칭으로 찾으면 본관 몇 층 어디인지 알려주는 안내">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071a20);--ink:light-dark(#10242b,#e6f1f3);--mute:light-dark(#566b73,#93abb3);--teal:light-dark(#00495c,#06303c);--sign:light-dark(#d9dee0,#14303a);--num:light-dark(#00495c,#7fd3e6);--line:light-dark(#c9d1d4,#234651);--hot:#ff5a36;--room:light-dark(#fff,#0c262e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+.w{max-width:1160px;margin:auto;padding:0 16px}
+header{background:var(--teal);color:#fff;padding:22px 0 20px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0 0 14px;font-weight:700}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--room);cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#q{width:100%;min-height:58px;font-size:20px;padding:0 16px;border:0;border-radius:6px;background:#fff;color:#10242b}
+#q::placeholder{color:#5b6f77}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+header .chips button{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+main.w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;padding-top:22px;padding-bottom:40px}
+@media(max-width:820px){main.w{grid-template-columns:minmax(0,1fr);gap:20px}body[data-v=browse] main>div:last-child{order:-1}}
+.res{list-style:none;margin:0;padding:0}
+.res button{width:100%;display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;text-align:left;align-items:center;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 4px;background:none;font-weight:400}
+.res b{font-size:18px}.res i{font-style:normal;font-size:24px;font-weight:700;color:var(--num)}
+.res small,.mute{color:var(--mute);font-size:14px}
+.res small{display:block}
+.sign{background:var(--sign);border-radius:4px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
+.sign h2{font-size:30px;line-height:1.15;margin:0}
+.sign .num{grid-row:1/4;grid-column:2;font-size:clamp(96px,17vw,150px);line-height:.85;font-weight:700;color:var(--num);align-self:end}
+.sign p{margin:0;grid-column:1}.sign .at{font-size:18px;font-weight:600}
+.tag{display:inline-block;background:var(--hot);color:#250800;font-weight:600;font-size:14px;padding:2px 8px;border-radius:4px}
+.note{border-left:0;margin:14px 0 0;font-weight:600}
+section h3{font-size:18px;margin:22px 0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button[aria-pressed=true],.fl button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+ol{margin:10px 0 0;padding-left:1.3em}ol li{padding:3px 0}
+.memo{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}
+textarea,select,#ap{width:100%;border:1px solid var(--line);border-radius:6px;background:var(--room);padding:10px;font-size:16px}
+.fl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.fl button{min-width:44px;padding:0 8px;font-size:17px}
+#map{width:100%;display:block;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+.cor{fill:light-dark(#e3e8ea,#12323c)}.gone{fill:none;stroke:var(--line);stroke-dasharray:4 4}
+.rm{fill:var(--room);stroke:light-dark(#4b626b,#5f8794);stroke-width:.8;cursor:pointer}
+.rm.hit{fill:var(--hot);stroke:#250800;stroke-width:1.6}
+.t{fill:var(--ink);text-anchor:middle;dominant-baseline:middle;pointer-events:none;font-weight:600}.t.hit{fill:#250800}
+.lb{fill:var(--mute);font-size:11px;font-weight:600}
+#say{min-height:1.5em;font-weight:600}
+[hidden]{display:none!important}
+.res i.sm{font-size:14px}.plain{margin:0;padding-left:20px}
+.why{margin:4px 0 12px;font-size:16px}
+.ask{margin-top:14px}.ask p{margin:0 0 8px;font-weight:600;outline:0}.ask .skip{border-color:transparent;background:none;text-decoration:underline}
+</style></head><body>
+<header><div class="w">
+<h1>어디로 가야 하나</h1>
+<p class="why">내년 18기가 덜 부담스럽기를 바라며 17기가 만들었어.</p>
+<label for="q" class="chips" style="margin:0 0 6px">어디 찾아? 이름, 별칭, 초성 다 돼.</label>
+<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="예: 움파, 3대강, A105, ㄷㅅㄱ">
+<div class="chips" id="ex"></div>
+</div></header>
+<main class="w">
+<div id="left"></div>
+<div>
+<div class="fl" id="fl" role="toolbar" aria-label="본관 층 선택"></div>
+<svg id="map" viewBox="12 205 575 515" role="img" aria-label="층 지도"></svg>
+<p class="mute" id="cap"></p>
+</div>
+</main>
+<div class="w">
+<p class="mute">학생이 만든 안내야. 지도의 방 크기와 위치는 학교 도면을 보고 맞춘 근사치야.</p>
+</div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>
